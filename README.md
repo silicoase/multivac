@@ -33,7 +33,7 @@ Harbor runs local jobs, and Valkyrie uses its local Docker integration test. [Se
 ## Benchmarks
 
 1. **[Ultimatum Game](benchmarks/ultimatum/README.md)** demonstrates asymmetric roles, waiting for another agent, and separate payoffs.
-2. **Chess** is forthcoming.
+2. **[Chess](benchmarks/chess/README.md)** tests persistent agents, alternating turns, and a shared board that enforces legal moves.
 3. **Poker** is forthcoming.
 
 ## License

@@ -1,0 +1,16 @@
+schema_version: 2
+tasks:
+  - path: task
+agents:
+  - name: codex
+    slot: white
+    model_name: openai/gpt-6.2-sol
+    kwargs:
+      web_search: disabled
+      reasoning_effort: low
+  - name: codex
+    slot: black
+    model_name: openai/gpt-6.1-sol
+    kwargs:
+      web_search: disabled
+      reasoning_effort: low

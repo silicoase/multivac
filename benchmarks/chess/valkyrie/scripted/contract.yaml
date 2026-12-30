@@ -1,0 +1,12 @@
+name: chess-scripted
+install_cmd: "true"
+run_cmd: |
+  set -eu
+  test -s {problem_statement_path}
+  moves={moves}
+  chess wait
+  for move in $moves; do
+    chess move "$move"
+  done
+kwargs:
+  moves: {type: str, required: true}

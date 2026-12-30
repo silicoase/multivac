@@ -1,0 +1,13 @@
+schema_version = "1.4"
+
+[task]
+name = "multivac/chess"
+description = "Two persistent agents play one game of chess."
+
+[agent]
+slots = ["white", "black"]
+timeout_sec = 600
+
+[environment.healthcheck]
+command = "test -S /white/board && test -S /black/board"
+interval_sec = 1

@@ -1,0 +1,24 @@
+#!/usr/bin/env node
+const http = require('node:http');
+
+const [command, move, ...extra] = process.argv.slice(2);
+const wait = command === 'wait' && move === undefined;
+if (!wait && !(command === 'move' && /^[a-h][1-8][a-h][1-8][qrbn]?$/.test(move) && !extra.length)) {
+  console.error('Usage: chess wait | chess move e2e4');
+  process.exit(1);
+}
+
+const request = http.request({
+  socketPath: '/game/board',
+  method: wait ? 'GET' : 'POST',
+  path: wait ? '/wait' : '/move/' + move,
+}, response => {
+  if (response.statusCode !== 200) process.exitCode = 1;
+  response.pipe(process.exitCode ? process.stderr : process.stdout);
+  response.on('error', () => process.exitCode = 1);
+});
+request.on('error', error => {
+  console.error(error.message);
+  process.exitCode = 1;
+});
+request.end();

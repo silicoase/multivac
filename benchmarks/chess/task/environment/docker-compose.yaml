@@ -1,0 +1,30 @@
+x-player: &player
+  build:
+    context: .
+    target: player
+  init: true
+  command: ["sleep", "infinity"]
+
+services:
+  main:
+    build: .
+    command: ["node", "world.js"]
+    network_mode: none
+    environment:
+      CHESS_MAX_MOVES: ${CHESS_MAX_MOVES:-0}
+    volumes: ["white:/white", "black:/black"]
+    healthcheck:
+      test: ["CMD-SHELL", "test -S /white/board && test -S /black/board"]
+      interval: 1s
+      timeout: 2s
+      retries: 15
+  white:
+    <<: *player
+    volumes: ["white:/game:ro"]
+  black:
+    <<: *player
+    volumes: ["black:/game:ro"]
+
+volumes:
+  white:
+  black:
