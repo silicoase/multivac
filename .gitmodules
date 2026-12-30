@@ -1,0 +1,8 @@
+[submodule "forks/harbor"]
+	path = forks/harbor
+	url = https://github.com/silicoase/harbor.git
+	branch = multiagent/slots
+[submodule "forks/valkyrie"]
+	path = forks/valkyrie
+	url = https://github.com/silicoase/valkyrie.git
+	branch = feat/agent-slots
