@@ -35,3 +35,9 @@ Harbor runs local jobs, and Valkyrie uses its local Docker integration test. [Se
 1. **[Ultimatum Game](benchmarks/ultimatum/README.md)** demonstrates asymmetric roles, waiting for another agent, and separate payoffs.
 2. **Chess** is forthcoming.
 3. **Poker** is forthcoming.
+
+## License
+
+The [Apache License 2.0](LICENSE) covers the Multivac standard, documentation, original benchmarks, and tooling.
+
+The pinned forks retain their own licenses. Harbor uses [Apache 2.0](https://github.com/silicoase/harbor/blob/b4d6d4ce79ebb6574a9c00f975bcc4e46520a1d4/LICENSE), and Valkyrie uses [AGPL-3.0-only](https://github.com/silicoase/valkyrie/blob/99db23bbbce49a3e9513e92037ef4f29581ecbe2/LICENSE).
