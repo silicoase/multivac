@@ -29,7 +29,7 @@ Both scripted proposers offer $3. Each scripted responder accepts when the offer
 
 ## What the check covers
 
-- **Harbor** runs the [scripted job](https://github.com/silicoase/harbor/blob/b4d6d4ce79ebb6574a9c00f975bcc4e46520a1d4/examples/configs/features/ultimatum-game.yaml) twice. The check reads the recorded moves and compares the trial and slot rewards to the expected values.
+- **Harbor** runs the [scripted job](https://github.com/silicoase/harbor/blob/c8d3a86826f2d0a19d913fc721a96fd3675afe36/examples/configs/features/ultimatum-game.yaml) twice. The check reads the recorded moves and compares the trial and slot rewards to the expected values.
 - **Valkyrie** runs the [native Docker integration test](https://github.com/silicoase/valkyrie/blob/99db23bbbce49a3e9513e92037ef4f29581ecbe2/services/tracker/tests/integration/docker/test_ultimatum.py). The test checks both decisions, both payoffs, the agreement score, and invalid inputs. The script verifies that both thresholds ran.
 
 Valkyrie uses the host Docker daemon for this check. A managed run also needs a provider that can start Docker inside its sandbox. The local check does not exercise that provisioning step.
@@ -38,7 +38,7 @@ Valkyrie uses the host Docker daemon for this check. A managed run also needs a 
 
 The evaluator can change one participant while keeping the rules fixed.
 
-- In [Harbor](https://github.com/silicoase/harbor/tree/b4d6d4ce79ebb6574a9c00f975bcc4e46520a1d4/examples/tasks/ultimatum-game), keep each `slot` in the job configuration and change the agent assigned to it. Set `ULTIMATUM_OFFER` or `ULTIMATUM_MINIMUM` to change the scripted agents’ behavior.
+- In [Harbor](https://github.com/silicoase/harbor/tree/c8d3a86826f2d0a19d913fc721a96fd3675afe36/examples/tasks/ultimatum-game), keep each `slot` in the job configuration and change the agent assigned to it. Set `ULTIMATUM_OFFER` or `ULTIMATUM_MINIMUM` to change the scripted agents’ behavior.
 - In [Valkyrie](https://github.com/silicoase/valkyrie/tree/99db23bbbce49a3e9513e92037ef4f29581ecbe2/examples/ultimatum), select the published agents with `--slot proposer offer --slot responder threshold`. For example, `--slot-kwarg responder minimum 4` changes the responder’s minimum without changing the task.
 
 The comparison fixes the offer at $3. The standalone Harbor job defaults to $4.
