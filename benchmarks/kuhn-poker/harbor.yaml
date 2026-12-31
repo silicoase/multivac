@@ -1,0 +1,13 @@
+schema_version: 2
+tasks:
+  - path: task
+agents:
+  - name: oracle
+    slot: a
+    env: {POLICY: value}
+  - name: oracle
+    slot: b
+    env: {POLICY: tight}
+  - name: oracle
+    slot: c
+    env: {POLICY: bluff}

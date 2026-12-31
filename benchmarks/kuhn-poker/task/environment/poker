@@ -1,0 +1,17 @@
+#!/usr/bin/env python3
+import json
+import socket
+import sys
+
+if len(sys.argv) != 2 or sys.argv[1] not in ("wait", "check", "bet", "call", "fold"):
+    sys.exit("Usage: poker wait | check | bet | call | fold")
+with socket.socket(socket.AF_UNIX) as client:
+    client.connect("/game/table")
+    client.sendall((sys.argv[1] + "\n").encode())
+    reply = client.makefile().readline()
+    if not reply:
+        sys.exit("Dealer disconnected")
+    data = json.loads(reply)
+    if "error" in data:
+        sys.exit(data["error"] + ". Run poker wait to resume.")
+    print(reply, end="")

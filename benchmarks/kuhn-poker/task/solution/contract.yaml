@@ -1,0 +1,8 @@
+name: kuhn-scripted
+install_cmd: "true"
+run_cmd: test -s {problem_statement_path} && python3 /bundle/kuhn-scripted/player.py {policy}
+kwargs:
+  policy:
+    type: str
+    required: true
+    choices: [value, tight, bluff]

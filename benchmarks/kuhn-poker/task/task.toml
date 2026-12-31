@@ -1,0 +1,13 @@
+schema_version = "1.4"
+
+[task]
+name = "multivac/kuhn-poker"
+description = "Three persistent agents play six hands of Kuhn Poker."
+
+[agent]
+slots = ["a", "b", "c"]
+timeout_sec = 600
+
+[environment.healthcheck]
+command = "test -S /a/table && test -S /b/table && test -S /c/table"
+interval_sec = 1

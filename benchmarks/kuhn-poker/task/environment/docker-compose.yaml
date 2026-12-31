@@ -1,0 +1,42 @@
+x-player: &player
+  build:
+    context: .
+    target: player
+  init: true
+  command: ["sleep", "infinity"]
+
+services:
+  main:
+    build: .
+    command: ["python", "world.py"]
+    network_mode: none
+    environment:
+      KUHN_DEALS: ${KUHN_DEALS:-}
+    volumes: ["socket_a:/a", "socket_b:/b", "socket_c:/c"]
+    healthcheck:
+      test: ["CMD-SHELL", "test -S /a/table && test -S /b/table && test -S /c/table"]
+      interval: 1s
+      timeout: 2s
+      retries: 15
+  a:
+    <<: *player
+    networks: [seat_a]
+    volumes: ["socket_a:/game:ro"]
+  b:
+    <<: *player
+    networks: [seat_b]
+    volumes: ["socket_b:/game:ro"]
+  c:
+    <<: *player
+    networks: [seat_c]
+    volumes: ["socket_c:/game:ro"]
+
+networks:
+  seat_a:
+  seat_b:
+  seat_c:
+
+volumes:
+  socket_a:
+  socket_b:
+  socket_c:
