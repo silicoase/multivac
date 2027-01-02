@@ -8,10 +8,10 @@ The [draft standard](STANDARD.md) describes how tasks should behave across frame
 
 | Upstream project | Task declares | Evaluator selects | Pinned fork |
 | --- | --- | --- | --- |
-| [Harbor](https://github.com/harbor-framework/harbor) | `slots` under `[agent]` in `task.toml` | An agent per slot in the job configuration | [`multiagent/slots`](https://github.com/silicoase/harbor/tree/1cac6bf1a2ff0c9276cbed5ec13c7acf4fef9ffd) |
-| [Valkyrie](https://github.com/vals-ai/valkyrie) | `agent_slots` in a benchmark service response | An agent per slot through the CLI or SDK | [`feat/agent-slots`](https://github.com/silicoase/valkyrie/tree/99db23bbbce49a3e9513e92037ef4f29581ecbe2) |
+| [Harbor](https://github.com/harbor-framework/harbor) | `slots` under `[agent]` in `task.toml` | An agent per slot in the job configuration | [`multiagent/slots`](https://github.com/silicoase/harbor/tree/1ae56916dafd5f8edcfc1d901a1aaa279dc6ff1e) |
+| [Valkyrie](https://github.com/vals-ai/valkyrie) | `agent_slots` in a benchmark service response | An agent per slot through the CLI or SDK | [`feat/agent-slots`](https://github.com/silicoase/valkyrie/tree/640a22b7eff562442a56458baa48e6d30fef8c9d) |
 
-Multivac supports independently selected agents from different providers. However, our Valkyrie implementation requires agents using its [shared model gateway](https://github.com/silicoase/valkyrie/blob/99db23bbbce49a3e9513e92037ef4f29581ecbe2/docs/runs/start.mdx#assign-agents-to-slots) to use the same model and compatible inference settings.
+Multivac supports independently selected agents from different providers. However, our Valkyrie implementation requires agents using its [shared model gateway](https://github.com/silicoase/valkyrie/blob/640a22b7eff562442a56458baa48e6d30fef8c9d/docs/runs/start.mdx#assign-agents-to-slots) to use the same model and compatible inference settings.
 
 The forks are Git submodules under `forks/`. Each fork retains its own history, license, and upstream contribution process. Run `git submodule status` to see the exact revisions.
 
@@ -40,4 +40,4 @@ Harbor runs local jobs, and Valkyrie uses its local Docker integration test. [Se
 
 The [Apache License 2.0](LICENSE) covers the Multivac standard, documentation, original benchmarks, and tooling.
 
-The pinned forks retain their own licenses. Harbor uses [Apache 2.0](https://github.com/silicoase/harbor/blob/1cac6bf1a2ff0c9276cbed5ec13c7acf4fef9ffd/LICENSE), and Valkyrie uses [AGPL-3.0-only](https://github.com/silicoase/valkyrie/blob/99db23bbbce49a3e9513e92037ef4f29581ecbe2/LICENSE).
+The pinned forks retain their own licenses. Harbor uses [Apache 2.0](https://github.com/silicoase/harbor/blob/1ae56916dafd5f8edcfc1d901a1aaa279dc6ff1e/LICENSE), and Valkyrie uses [AGPL-3.0-only](https://github.com/silicoase/valkyrie/blob/640a22b7eff562442a56458baa48e6d30fef8c9d/LICENSE).
